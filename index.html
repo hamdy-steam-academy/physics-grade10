@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics - Grade 10 | دليل المراجعة التفاعلي</title>
+<style>
+:root{
+  --navy:#12314f; --navy2:#0d2439; --teal:#0e7c86; --teal2:#0a5f67;
+  --amber:#e8a33d; --amber2:#c07d15; --bg:#f4f7fa; --card:#ffffff;
+  --line:#dbe4ec; --ink:#1d3548; --muted:#5f7386;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px}
+/* hero */
+header.hero{background:linear-gradient(160deg,#12314f 0%,#0d2439 60%,#0a4a52 100%);color:#fff;padding:26px 0 20px;position:relative;overflow:hidden}
+header.hero .orb{position:absolute;border:1px solid rgba(143,201,207,.25);border-radius:50%;pointer-events:none}
+header.hero h1{margin:6px 0 2px;font-size:clamp(26px,7vw,42px);line-height:1.1;letter-spacing:-.5px}
+header.hero .sub{color:#ffd9a0;font-weight:700;font-size:clamp(14px,3.6vw,19px)}
+header.hero p.lead{margin:12px 0 0;color:#cfe0ea;font-size:clamp(13px,3.4vw,15.5px);max-width:640px}
+header.hero .pill{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(143,201,207,.4);
+  color:#d7e6ef;border-radius:99px;padding:3px 11px;font-size:12.5px;margin:10px 0 0 6px}
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(18,49,79,.06)}
+nav.tabs .row{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;max-width:980px;margin:0 auto;scrollbar-width:none}
+nav.tabs .row::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);
+  border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit}
+nav.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+/* lesson */
+main{padding:18px 0 60px}
+section.lesson{display:none;animation:fade .25s ease}
+section.lesson.on{display:block}
+@keyframes fade{from{transform:translateY(6px)}to{transform:none}}
+.lhead{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.lnum{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.lhead h2{margin:0;font-size:clamp(19px,5vw,26px);line-height:1.25}
+.lhead .crumb{font-size:11.5px;letter-spacing:.6px;color:var(--teal);font-weight:800;text-transform:uppercase}
+.lhead .ar{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.card p{margin:0 0 8px;font-size:14.5px}
+.card p:last-child{margin-bottom:0}
+.arbox{background:#eef6f7;border-right:4px solid var(--teal);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;color:#25405c}
+.arbox b{color:var(--teal2)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.f{background:var(--navy);color:#fff;border-radius:10px;padding:9px 11px;font-size:15px;text-align:center;direction:ltr}
+.f small{display:block;color:#9fd2d8;font-size:11px;margin-top:2px;direction:rtl}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+h4.sec{font-size:13px;letter-spacing:.7px;text-transform:uppercase;color:var(--teal);margin:18px 0 8px;font-weight:800}
+/* example */
+.ex{border:1px solid var(--teal);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.ex .top{background:#e6f2f3;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--teal2);font-size:14px}
+.ex .top span{font-weight:600;color:#3d7f86;font-size:12.5px}
+.ex ol{margin:0;padding:10px 14px 10px 14px;counter-reset:s;list-style:none}
+.ex ol li{counter-increment:s;position:relative;padding-right:30px;font-size:14.5px;margin-bottom:6px;direction:ltr;text-align:left}
+.ex ol li::before{content:counter(s);position:absolute;right:0;top:1px;width:21px;height:21px;border-radius:50%;
+  background:var(--teal);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ex ol li.ans{background:#eaf6ee;border-radius:8px;padding:5px 8px 5px 30px;color:#1f5f3c;font-weight:700}
+.ex ol li.ans::before{background:#2e7d4f}
+.ex .why{background:#f4f7fa;padding:9px 14px;font-size:13.5px;color:#25405c;border-top:1px solid var(--line)}
+/* quiz */
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.q .qt{font-size:14.5px;margin-bottom:8px;direction:ltr;text-align:left}
+.q .qn{display:inline-block;background:var(--navy);color:#fff;border-radius:7px;font-size:12px;font-weight:800;
+  padding:1px 7px;margin:0 6px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{border:1px solid var(--line);background:#fbfcfe;border-radius:9px;padding:8px 10px;font-size:13.5px;
+  cursor:pointer;text-align:left;direction:ltr;font-family:inherit;color:var(--ink);transition:.15s}
+.opt:hover{border-color:var(--teal);background:#f2fafb}
+.opt.ok{background:#e6f7ec;border-color:#2e7d4f;color:#1f5f3c;font-weight:700}
+.opt.no{background:#fdecea;border-color:#c0392b;color:#8e2a20}
+.fb{margin-top:8px;font-size:13.5px;display:none;border-radius:9px;padding:8px 11px}
+.fb.show{display:block}
+.fb.ok{background:#eef9f2;color:#1f5f3c}
+.fb.no{background:#fdf0ee;color:#8e2a20}
+.fb b{display:block;margin-bottom:2px}
+/* sim */
+.sim{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px;margin-bottom:14px}
+.sim h4{margin:0 0 8px;font-size:14.5px;color:var(--navy)}
+.sim canvas{width:100%;height:auto;display:block;border-radius:10px;background:#f9fbfd;border:1px solid #e8eef4}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.ctrl label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.ctrl input[type=range]{width:100%}
+.ctrl .val{font-weight:800;color:var(--teal2);font-size:13px}
+.readout{margin-top:8px;font-size:13.5px;background:#f4f7fa;border-radius:9px;padding:8px 11px}
+.readout b{color:var(--teal2)}
+button.btn{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:8px 14px;font-weight:700;
+  font-size:13.5px;cursor:pointer;font-family:inherit}
+button.btn.alt{background:var(--navy)}
+footer{background:var(--navy);color:#b9cfdc;padding:22px 0;font-size:13px;text-align:center}
+footer b{color:#ffd9a0}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap" style="position:relative">
+    <div class="orb" style="width:220px;height:220px;left:-40px;top:-60px"></div>
+    <div class="orb" style="width:140px;height:140px;left:60px;top:10px"></div>
+    <div style="font-size:11.5px;letter-spacing:2px;color:#8fc9cf;font-weight:800">SCIENCE DEPARTMENT</div>
+    <h1>Physics &ndash; Grade 10</h1>
+    <div class="sub">Final Exam Study Guide &middot; دليل المراجعة التفاعلي</div>
+    <p class="lead">ثمانية دروس من الوحدتين الثالثة والرابعة: شرح عربي مبسط، القوانين، أمثلة محلولة خطوة بخطوة، تدريبات بتصحيح فوري، ومحاكاة تفاعلية للحركة والطاقة والتصادم.</p>
+    <span class="pill">Force and Newton&rsquo;s Laws</span>
+    <span class="pill">Work, Energy and Momentum</span>
+  </div>
+</header>
+<nav class="tabs"><div class="row" id="tabs"></div></nav>
+<main><div class="wrap" id="views"></div></main>
+<footer><div class="wrap">Physics &ndash; Grade 10 &middot; <b>8 دروس</b> &middot; شرح عربي + أمثلة محلولة + تدريبات تفاعلية</div></footer>
+<script>
+const LESSONS = [
+{
+ id:"l1", n:1, unit:"U3 · Ch6 · L4", title:"Applications of Force and Motion", ar:"تطبيقات القوة والحركة",
+ intro:"الحركة لا تصنعها أكبر قوة، بل <b>القوة المحصلة</b> بعد طرح الاحتكاك. نبدأ بالقوة العمودية، ثم الاحتكاك، ثم نجمع القوى، ثم العجلة، وأخيرًا السرعة.",
+ formulas:[["ΣF = ma","القوة المحصلة تصنع العجلة"],["Ff = μFn","الاحتكاك يعتمد على القوة العمودية"],["Fn = mg cos θ","على المنحدر"],["F∥ = mg sin θ","قوة السحب على المنحدر"],["vf² = vi² + 2aΔx","السرعة بعد مسافة"]],
+ example:{title:"Pushing a crate", given:"25 kg · 250 N · μk = 0.75 · 18 m",
+  steps:["Fn = mg = 25 × 9.81 = 245.25 N","Ff = 0.75 × 245.25 = 183.9 N","ΣF = 250 − 183.9 = 66.1 N","a = 66.1 ÷ 25 = 2.64 m/s²","vf² = 0 + 2(2.64)(18) = 95.1","vf = 9.75 m/s to the right"],
+  why:"نبدأ بالقوة العمودية لأن الاحتكاك يعتمد عليها، ثم المحصلة، ثم العجلة، ثم السرعة. الاحتكاك أكل 184 N من 250 N."},
+ sim:"incline",
+ qs:[
+  {q:"A 30 kg crate is pushed with 300 N. μk = 0.60. What is its velocity after 15 m from rest?", o:["11.1 m/s","9.4 m/s","13.2 m/s","7.8 m/s"], a:0,
+   e:"Ff = 0.60×30×9.81 = 176.6 N، ΣF = 123.4 N، a = 4.11 m/s²، vf² = 2(4.11)(15) = 123.4 → vf = 11.1 m/s."},
+  {q:"A 5 kg object is on a 30° incline. What is the component of gravity parallel to the incline? (g = 9.81)", o:["24.52 N","35.67 N","42.47 N","19.60 N"], a:0,
+   e:"المركبة الموازية = mg sin 30° = 5 × 9.81 × 0.5 = 24.5 N. المركبة العمودية تستخدم cos."},
+  {q:"A 10 kg object is on a 30° incline with μs = 0.8. Will it slide down?", o:["No: friction (68 N) is greater than the pull (49.1 N)","Yes: the pull is greater than friction","Yes, because the angle is 30°","It cannot be decided"], a:0,
+   e:"mg sin30 = 49.1 N، وأقصى احتكاك ساكن = 0.8×10×9.81×cos30 = 68.0 N. الاحتكاك أكبر، فالجسم ساكن."}
+ ]},
+{
+ id:"l2", n:2, unit:"U3 · Ch7 · L1", title:"Circular Motion", ar:"الحركة الدائرية",
+ intro:"في الحركة الدائرية يتغيّر <b>اتجاه</b> السرعة باستمرار، وتغيير الاتجاه يحتاج قوة تتجه إلى المركز. هذه هي القوة المركزية، وليست قوة جديدة، بل محصلة الحبل أو الجاذبية.",
+ formulas:[["1 rev = 2π rad","اللفة إلى راديان"],["ωf = ωi + αt","سرعة الدوران"],["Δθ = ωit + ½αt²","الإزاحة الزاوية"],["v = ωr","السرعة الخطية"],["at = αr","العجلة المماسية"],["Fc = mv²/r","القوة المركزية"]],
+ example:{title:"Car engine", given:"0 → 3000 RPM in 2.0 s",
+  steps:["ωf = 3000 × 2π ÷ 60 = 314.2 rad/s","ωf = ωi + αt","314.2 = 0 + α(2.0)","α ≈ 157 rad/s²"],
+  why:"RPM ليست من وحدات النظام الدولي، فنحوّلها أولًا، ثم نستخدم قانون الدوران الذي يحتوي المجهول والمعلوم."},
+ sim:"circle",
+ qs:[
+  {q:"A wheel starts from rest with α = 3 rad/s². After 6 s, find ω and Δθ.", o:["18 rad/s and 54 rad","18 rad/s and 36 rad","9 rad/s and 54 rad","6 rad/s and 18 rad"], a:0,
+   e:"ω = αt = 18 rad/s، و Δθ = ½αt² = ½×3×36 = 54 rad."},
+  {q:"A 600 kg satellite orbits at radius 8000 km with speed 6 km/s. Find the centripetal force.", o:["2700 N","270 N","27,000 N","1350 N"], a:0,
+   e:"حوّل أولًا: r = 8,000,000 m و v = 6000 m/s. Fc = 600×6000²÷8,000,000 = 2700 N."},
+  {q:"A 1 kg object moves in a circle of radius 2 m at 4 m/s. Find the centripetal force.", o:["8 N","2 N","4 N","16 N"], a:0,
+   e:"Fc = mv²/r = 1×16÷2 = 8 N. السرعة تُربّع قبل القسمة."}
+ ]},
+{
+ id:"l3", n:3, unit:"U4 · Ch9 · L1", title:"Exploring Different Forms of Energy", ar:"صور الطاقة المختلفة",
+ intro:"الطاقة تلبس صورتين: <b>طاقة مخزّنة</b> بسبب الموضع أو الحالة (وضع)، و<b>طاقة حركة</b> بسبب السرعة. معرفة الصورة التي بين يديك هي نصف الحل.",
+ formulas:[["K = ½mv²","الطاقة الحركية"],["Ug = mgh","طاقة الوضع الجاذبية"],["Us = ½kx²","طاقة النابض"],["Em = U + K","الطاقة الميكانيكية"],["g = 9.81 m/s²","الجاذبية"]],
+ example:{title:"Roller coaster drop", given:"600 kg · 40 m → 15 m",
+  steps:["Ug = 600 × 9.81 × 40 = 235,440 J","At 15 m: Ug = 600 × 9.81 × 15 = 88,290 J","K = 235,440 − 88,290 = 147,150 J"],
+  why:"ما نزل من طاقة وضع ظهر كطاقة حركة: نطرح ولا نجمع، ولا نحتاج إلى السرعة لمعرفة الطاقة."},
+ sim:"energy",
+ qs:[
+  {q:"A 75 kg person runs at 12 m/s at a height of 22 m. Find the mechanical energy (nearest joule).", o:["21,587 J","5400 J","16,187 J","26,987 J"], a:0,
+   e:"K = ½×75×144 = 5400 J، U = 75×9.81×22 = 16,187 J، والمجموع 21,587 J."},
+  {q:"A spring compressed 0.8 m stores 384 J. Find the spring constant.", o:["1200 N/m","1325 N/m","850 N/m","384 N/m"], a:0,
+   e:"384 = ½k(0.8²) → k = 768 ÷ 0.64 = 1200 N/m."},
+  {q:"A 2 kg ball falls from 4 m. What is its mechanical energy 1 m above the ground? (no air resistance)", o:["78.5 J","19.6 J","58.9 J","39.2 J"], a:0,
+   e:"بدون احتكاك الطاقة الميكانيكية ثابتة: 2×9.81×4 = 78.5 J في كل نقطة."}
+ ]},
+{
+ id:"l4", n:4, unit:"U4 · Ch9 · L2", title:"Energy Conservation Law", ar:"قانون حفظ الطاقة",
+ intro:"الطاقة لا تُخلق ولا تفنى، بل تنتقل من صورة إلى أخرى. في نظام بلا احتكاك، مجموع الطاقة الميكانيكية قبل الحركة يساوي مجموعها بعدها.",
+ formulas:[["Emf = Emi","الطاقة الكلية ثابتة"],["Uf + Kf = Ui + Ki","بين نقطتين"],["mghf + ½mvf² = mghi + ½mvi²","بالصيغة الكاملة"]],
+ example:{title:"The diver", given:"60 kg · 10 m",
+  steps:["10 m: U = 5886 J, K = 0","5 m: U = 2943 J, K = 2943 J","0 m: U = 0, K = 5886 J","5886 = ½(60)v² → v = 14 m/s (≈50 km/h)"],
+  why:"نحسب الطاقة الكلية مرة واحدة عند القمة ثم نستخدمها في أي نقطة. عند المنتصف تتساوى الوضع مع الحركة."},
+ sim:"energy",
+ qs:[
+  {q:"A 2500 kg coaster starts from rest at 30 m. Find the total energy and the speed at the bottom.", o:["735,750 J and 24.3 m/s","735,750 J and 30 m/s","2500 J and 24.3 m/s","73,575 J and 12 m/s"], a:0,
+   e:"E = mgh = 735,750 J، وعند القاع ½mv² = E → v = √(2×9.81×30) = 24.3 m/s."},
+  {q:"A 5 kg object is thrown down from 15 m at 4 m/s. Find its speed just before landing.", o:["17.6 m/s","15.0 m/s","21.3 m/s","9.8 m/s"], a:0,
+   e:"v² = 4² + 2(9.81)(15) = 310.3 → v = 17.6 m/s. لا تنسَ السرعة الابتدائية."}
+ ]},
+{
+ id:"l5", n:5, unit:"U4 · Ch9 · L3", title:"Principle of Work and Energy", ar:"مبدأ الشغل والطاقة",
+ intro:"الشغل هو الطاقة التي تدخل الجسم أو تخرج منه بسبب قوة تحرّكه. والشغل الصافي يساوي التغيّر في الطاقة الحركية: أسرع طريق للسرعة دون عجلة ولا زمن.",
+ formulas:[["W = ΔK","الشغل الصافي"],["W = ½mvf² − ½mvi²","بالصيغة الكاملة"],["W = Fd cos θ","قوة بزاوية"]],
+ example:{title:"Braking car", given:"1200 kg · 30 m/s · 8000 N",
+  steps:["Ki = ½×1200×30² = 540,000 J, Kf = 0","W = Fd cos180° = −8000d","−8000d = −540,000","d = 67.5 m"],
+  why:"الفرامل تعمل عكس الحركة، فالشغل سالب. ولم نحتج الزمن ولا العجلة: الطاقة الحركية أعطت المسافة."},
+ sim:null,
+ qs:[
+  {q:"A 1200 kg car goes from 10 to 20 m/s. Find the work done by the engine.", o:["180,000 J","120,000 J","60,000 J","240,000 J"], a:0,
+   e:"W = ½×1200×(400−100) = 180,000 J. اطرح مربعي السرعتين، لا السرعتين."},
+  {q:"A 10 kg object at rest is pushed by 40 N for 5 m with no friction. Find the final velocity.", o:["6.32 m/s","4.00 m/s","8.00 m/s","2.00 m/s"], a:0,
+   e:"W = 40×5 = 200 J = K، ثم ½×10×v² = 200 → v = 6.32 m/s."},
+  {q:"A 1200 kg car at 20 m/s stops by braking. Find the work done by the brakes.", o:["−240,000 J","+240,000 J","−120,000 J","0 J"], a:0,
+   e:"W = 0 − ½×1200×400 = −240,000 J. سالب لأن القوة عكس الحركة."}
+ ]},
+{
+ id:"l6", n:6, unit:"U4 · Ch9 · L4", title:"Energy Loss, Heat and Mechanical Energy", ar:"فقد الطاقة والحرارة",
+ intro:"الطاقة لا تُفقد، لكنها تخرج من الحساب الميكانيكي وتظهر حرارة. لذلك مع الاحتكاك نكتب: طاقة البداية = طاقة النهاية + المفقود.",
+ formulas:[["Emi = Emf + loss","الطاقة قبل = بعد + المفقود"],["Wf = Ff × d","شغل الاحتكاك"],["Ff = μFn","قوة الاحتكاك"],["Em = U + K","الطاقة الميكانيكية"]],
+ example:{title:"The falling package", given:"10 kg · 20 m · lands at 12 m/s",
+  steps:["U = 10×9.81×20 = 1962 J","K = ½×10×12² = 720 J","Loss = 1962 − 720 = 1242 J"],
+  why:"الطاقة في البداية كلها وضع، وعند الأرض جزء صار حركة والباقي حرارة ومقاومة هواء."},
+ sim:null,
+ qs:[
+  {q:"A 2 kg ball falls from 10 m and lands at 12 m/s. How much energy is lost?", o:["52 J","0 J","196 J","144 J"], a:0,
+   e:"U = 196.2 J، K = 144 J، والمفقود = 52.2 J ≈ 52 J."},
+  {q:"A 0.5 kg sphere rolls down a 4 m high, 7 m long ramp reaching 4 m/s. Find the average friction force.", o:["2.23 N","1.26 N","0.52 N","5.81 N"], a:0,
+   e:"U = 19.62 J، K = 4 J، المفقود 15.62 J، ثم Ff = 15.62 ÷ 7 = 2.23 N. المسافة طول السطح."},
+  {q:"A 5 kg object slows from 17 to 4 m/s with μk = 0.45. Over what distance did friction act?", o:["30.9 m","12.4 m","45.0 m","68.3 m"], a:0,
+   e:"Q = ½×5×(289−16) = 682.5 J، و Ff = 0.45×5×9.81 = 22.07 N، فـ d = 682.5÷22.07 = 30.9 m."}
+ ]},
+{
+ id:"l7", n:7, unit:"U4 · Ch10 · L1", title:"The Impulse Connection", ar:"الدفع والزخم",
+ intro:"للتوقف أو التصادم مقدار ثابت من الزخم يجب أن يتغيّر. فإذا أطلنا زمن التغيّر صغرت القوة. من هنا جاءت الوسائد الهوائية.",
+ formulas:[["p = mv","الزخم"],["J = FΔt = Δp","الدفع"],["FΔt = mvf − mvi","نظرية الدفع والزخم"]],
+ example:{title:"Water meets a dam", given:"500 kg · 10 → 2 m/s · 5 s",
+  steps:["Δp = 500 × (2 − 10) = −4000 kg·m/s","J = Δp = −4000 N·s","F = −4000 ÷ 5 = −800 N"],
+  why:"الإشارة السالبة تعني أن قوة السد عكس اتجاه حركة الماء. المقدار 800 N هو المطلوب عادة."},
+ sim:"collision",
+ qs:[
+  {q:"500 kg of water slows from 12 to 6 m/s in 4 s. What net force does the dam apply?", o:["−750 N","−1500 N","−3000 N","−6000 N"], a:0,
+   e:"F = m(vf − vi)/t = 500×(6−12)÷4 = −750 N."},
+  {q:"Water stops in 5 s, then the stopping time drops to 2.5 s. What happens to the force?", o:["It doubles, because the same impulse acts in half the time","It halves","It stays the same","It becomes zero"], a:0,
+   e:"نفس التغيّر في الزخم بزمن نصف → القوة ضعف. هذه فكرة الإيرباج بالعكس."}
+ ]},
+{
+ id:"l8", n:8, unit:"U4 · Ch10 · L2", title:"Conservation of Momentum", ar:"مبدأ حفظ الزخم",
+ intro:"في أي تصادم بلا قوى خارجية، مجموع الزخم قبل التصادم يساوي مجموعه بعده. أما الطاقة الحركية فلا تتحفظ إلا في التصادم المرن.",
+ formulas:[["m1v1i + m2v2i = m1v1f + m2v2f","قبل = بعد"],["(m1+m2)vf","عند الالتصاق"],["Kbefore = Kafter","المرن فقط"]],
+ example:{title:"Skaters on ice", given:"A 50 kg at 2 m/s · B 70 kg at rest",
+  steps:["50(2) + 70(0) = 50(0.5) + 70v","100 = 25 + 70v","v = 1.07 m/s, same direction"],
+  why:"نكتب الزخم قبل التصادم ثم بعده ونساوي. السرعتان في نفس الاتجاه، فالإشارتان موجبتان."},
+ sim:"collision",
+ qs:[
+  {q:"A 20 kg log at 5 m/s hits a 10 kg rock at rest and slows to 3 m/s. Find the rock's velocity.", o:["4 m/s","2 m/s","3 m/s","1 m/s"], a:0,
+   e:"20×5 = 20×3 + 10v → 100 = 60 + 10v → v = 4 m/s."},
+  {q:"A 2000 kg car at 6 m/s hits a stationary 4500 kg truck and they stick together. Find their velocity.", o:["1.85 m/s","3.43 m/s","4.81 m/s","6.00 m/s"], a:0,
+   e:"2000×6 = 6500v → v = 12,000÷6500 = 1.85 m/s. الالتصاق يعني كتلة واحدة."},
+  {q:"A 10 kg log at 7 m/s hits a 5 kg log moving at 2 m/s in the opposite direction. The first continues at 1 m/s. Find the second's velocity.", o:["10 m/s in the first log's direction","6 m/s opposite","4 m/s","12 m/s"], a:0,
+   e:"10(7) + 5(−2) = 10(1) + 5v → 60 = 10 + 5v → v = 10 m/s."}
+ ]}
+];
+
+</script>
+<script>
+/* ---------- simulations (definitions first) ---------- */
+
+const NAVY='#12314f', TEAL='#0e7c86', AMBER='#e8a33d', RED='#c0392b', GREY='#5b6b7a';
+
+function mkCanvas(host, w, h){
+  const c=document.createElement('canvas');
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  c.width=w*dpr; c.height=h*dpr; c.style.aspectRatio=w+'/'+h;
+  const g=c.getContext('2d'); g.scale(dpr,dpr); g.direction='ltr';
+  host.appendChild(c);
+  return g;
+}
+function slider(host,label,min,max,step,val,unit,fmt){
+  const d=el(`<div class="ctrl"><label>${label}: <span class="val"></span></label>
+    <input type="range" min="${min}" max="${max}" step="${step}" value="${val}"></div>`);
+  const inp=d.querySelector('input'), out=d.querySelector('.val');
+  const upd=()=>{ out.textContent = (fmt?fmt(+inp.value):inp.value)+' '+unit; };
+  inp.addEventListener('input',upd); upd();
+  host.appendChild(d);
+  return {input:inp, get:()=>+inp.value, upd};
+}
+function arrow(ctx,x1,y1,x2,y2,color,w){
+  ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=w||2;
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1), L=7;
+  ctx.beginPath(); ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-L*Math.cos(a-0.4), y2-L*Math.sin(a-0.4));
+  ctx.lineTo(x2-L*Math.cos(a+0.4), y2-L*Math.sin(a+0.4));
+  ctx.closePath(); ctx.fill();
+}
+function label(ctx,t,x,y,color,size,align){
+  ctx.fillStyle=color||NAVY; ctx.font=(size||12)+'px Segoe UI,Tahoma,sans-serif';
+  ctx.textAlign=align||'center'; ctx.fillText(t,x,y);
+}
+
+function initSim(type, host){
+  if(type==='incline') return simIncline(host);
+  if(type==='circle') return simCircle(host);
+  if(type==='energy') return simEnergy(host);
+  if(type==='collision') return simCollision(host);
+}
+
+/* incline */
+function simIncline(host){
+  host.innerHTML='<h4>هل ينزلق الجسم؟ — حرّك الزاوية والاحتكاك</h4>';
+  const ctx=mkCanvas(host,600,300);
+  const ctrls=el('<div class="ctrls"></div>'); host.appendChild(ctrls);
+  const ro=el('<div class="readout"></div>'); host.appendChild(ro);
+  const sA=slider(ctrls,'الزاوية θ',5,60,1,30,'°');
+  const sM=slider(ctrls,'معامل الاحتكاك μ',0,1,0.05,0.40,'');
+  const sMass=slider(ctrls,'الكتلة',1,30,1,10,'kg');
+  function draw(){
+    const th=sA.get()*Math.PI/180, mu=sM.get(), m=sMass.get(), g=9.81;
+    const pull=m*g*Math.sin(th), fric=mu*m*g*Math.cos(th), slides=pull>fric;
+    const a=slides? Math.max(0,(pull-mu*m*g*Math.cos(th))/m):0;
+    ctx.clearRect(0,0,600,300);
+    const bx=90, by=250, len=430, tx=bx+len*Math.cos(th), ty=by-len*Math.sin(th);
+    // ground
+    ctx.strokeStyle='#c8d4de'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(60,by); ctx.lineTo(560,by); ctx.stroke();
+    // ramp
+    ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(tx,ty); ctx.lineTo(tx,by); ctx.closePath();
+    ctx.fillStyle='#eef3f8'; ctx.fill(); ctx.strokeStyle=NAVY; ctx.lineWidth=2.5; ctx.stroke();
+    // angle arc
+    ctx.beginPath(); ctx.arc(bx,by,54,-th,0); ctx.strokeStyle=TEAL; ctx.lineWidth=1.6; ctx.stroke();
+    label(ctx, sA.get()+'°', bx+70*Math.cos(th/2), by-70*Math.sin(th/2)+5, TEAL, 13);
+    // crate
+    const t=0.42, cx=bx+len*t*Math.cos(th), cy=by-len*t*Math.sin(th);
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(-th);
+    ctx.fillStyle='#fff'; ctx.strokeStyle=NAVY; ctx.lineWidth=2.4;
+    ctx.fillRect(-26,-30,52,30); ctx.strokeRect(-26,-30,52,30);
+    ctx.restore();
+    label(ctx, m+' kg', cx, cy-14, NAVY, 12);
+    // components
+    arrow(ctx,cx,cy,cx,cy+70,NAVY,2.4);
+    label(ctx,'mg',cx+16,cy+72,NAVY,12);
+    arrow(ctx,cx,cy,cx-62*Math.cos(th),cy+62*Math.sin(th),TEAL,2.2);
+    label(ctx,'mg sinθ',cx-80*Math.cos(th),cy+80*Math.sin(th)+14,TEAL,11.5);
+    // friction arrow (up the slope if slides, else equal to pull)
+    const fLen=Math.min(pull,fric)/ (m*g) * 90;
+    arrow(ctx,cx,cy,cx+Math.max(18,fLen)*Math.cos(th),cy-Math.max(18,fLen)*Math.sin(th),RED,2.2);
+    label(ctx,'Ff',cx+ (Math.max(18,fLen)+18)*Math.cos(th), cy-(Math.max(18,fLen)+18)*Math.sin(th), RED,11.5);
+    // readout
+    ro.innerHTML = `قوة السحب <b>${pull.toFixed(1)} N</b> · أقصى احتكاك <b>${fric.toFixed(1)} N</b> · `+
+      (slides? `ينزلق بعجلة <b>${a.toFixed(2)} m/s²</b>` : `<b>لا ينزلق</b> (الاحتكاك أكبر)`);
+  }
+  [sA,sM,sMass].forEach(s=>s.input.addEventListener('input',draw));
+  draw();
+}
+
+/* circle */
+function simCircle(host){
+  host.innerHTML='<h4>الحركة الدائرية — السرعة والقوة المركزية</h4>';
+  const ctx=mkCanvas(host,600,300);
+  const ctrls=el('<div class="ctrls"></div>'); host.appendChild(ctrls);
+  const ro=el('<div class="readout"></div>'); host.appendChild(ro);
+  const sW=slider(ctrls,'سرعة الدوران ω',0.5,6,0.1,2,'rad/s');
+  const sR=slider(ctrls,'نصف القطر r',0.5,4,0.1,2,'m');
+  const sM=slider(ctrls,'الكتلة m',0.5,10,0.5,2,'kg');
+  let ang=0, last=0;
+  function frame(ts){
+    const dt=Math.min(0.05,(ts-last)/1000||0); last=ts;
+    const w=sW.get(), r=sR.get(), m=sM.get();
+    ang+=w*dt;
+    const cx=300, cy=150, R=r*40;
+    ctx.clearRect(0,0,600,300);
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2); ctx.strokeStyle='#c8d4de'; ctx.lineWidth=2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,3,0,Math.PI*2); ctx.fillStyle=NAVY; ctx.fill();
+    const px=cx+R*Math.cos(ang), py=cy+R*Math.sin(ang);
+    ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(px,py); ctx.strokeStyle=GREY; ctx.lineWidth=1.4; ctx.stroke(); ctx.setLineDash([]);
+    label(ctx,'r',cx+R/2,cy-8,GREY,12);
+    // velocity tangent
+    const vx=-Math.sin(ang), vy=Math.cos(ang);
+    arrow(ctx,px,py,px+vx*46,py+vy*46,TEAL,2.6);
+    label(ctx,'v',px+vx*58,py+vy*58,TEAL,12);
+    // centripetal force inward
+    arrow(ctx,px,py,cx+(px-cx)*0.55,cy+(py-cy)*0.55,RED,2.6);
+    label(ctx,'Fc',cx+(px-cx)*0.42,cy+(py-cy)*0.42,RED,12);
+    ctx.beginPath(); ctx.arc(px,py,7,0,Math.PI*2); ctx.fillStyle=TEAL; ctx.fill();
+    ro.innerHTML=`v = ωr = <b>${(w*r).toFixed(2)} m/s</b> · Fc = mv²/r = <b>${(m*(w*r)**2/r).toFixed(1)} N</b> · α = 0 (سرعة دوران ثابتة)`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* energy */
+function simEnergy(host){
+  host.innerHTML='<h4>سقوط حر: طاقة الوضع تتحول إلى حركة</h4>';
+  const ctx=mkCanvas(host,600,300);
+  const ctrls=el('<div class="ctrls"></div>'); host.appendChild(ctrls);
+  const ro=el('<div class="readout"></div>'); host.appendChild(ro);
+  const sH=slider(ctrls,'الارتفاع h',5,45,1,20,'m');
+  const sM=slider(ctrls,'الكتلة m',1,20,1,2,'kg');
+  const btn=el('<button class="btn">شغّل السقوط</button>'); host.appendChild(btn);
+  let y=0, running=false, last=0, v=0;
+  function reset(){ y=sH.get(); v=0; running=false; draw(); }
+  sH.input.addEventListener('input',reset); sM.input.addEventListener('input',reset);
+  btn.onclick=()=>{ if(!running){ reset(); running=true; last=0; requestAnimationFrame(loop);} };
+  function loop(ts){
+    if(!running) return;
+    const dt=Math.min(0.04,(ts-last)/1000||0); last=ts;
+    v+=9.81*dt; y-=v*dt;
+    if(y<=0){ y=0; running=false; }
+    draw(); if(running) requestAnimationFrame(loop);
+  }
+  function draw(){
+    const g=9.81, m=sM.get(), h0=sH.get();
+    const U=m*g*y, K=0.5*m*v*v, E=m*g*h0;
+    ctx.clearRect(0,0,600,300);
+    const gx=60, gy=260, top=46, H=205;
+    ctx.strokeStyle='#c8d4de'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(gx-10,gy); ctx.lineTo(gx+250,gy); ctx.stroke();
+    // height guide
+    ctx.setLineDash([5,4]); ctx.strokeStyle=TEAL; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.moveTo(gx+40,top); ctx.lineTo(gx+40,gy); ctx.stroke(); ctx.setLineDash([]);
+    label(ctx,'h = '+h0+' m', gx+50, gy-8, TEAL, 12, 'left');
+    // ball
+    const by=gy-(y/h0)*H;
+    ctx.beginPath(); ctx.arc(gx+40,by,10,0,Math.PI*2); ctx.fillStyle=TEAL; ctx.fill();
+    label(ctx, m+' kg', gx+62, by-2, NAVY, 12, 'left');
+    label(ctx, 'v = '+v.toFixed(1)+' m/s', gx+62, by+16, RED, 12, 'left');
+    // bars
+    const bx=380, bw=54, base=gy, H2=200;
+    const uh=(U/E)*H2, kh=(K/E)*H2;
+    ctx.fillStyle='rgba(14,124,134,.85)'; ctx.fillRect(bx, base-uh, bw, uh);
+    ctx.fillStyle='rgba(232,163,61,.9)'; ctx.fillRect(bx, base-uh-kh, bw, kh);
+    ctx.strokeStyle='#c8d4de'; ctx.beginPath(); ctx.moveTo(bx-6,base); ctx.lineTo(bx+bw+6,base); ctx.stroke();
+    label(ctx,'U',bx+bw/2,base-uh-8,TEAL,13);
+    label(ctx,'K',bx+bw/2,base-uh-kh-8,AMBER,13);
+    label(ctx,'الطاقة',bx+bw/2,base+18,GREY,12);
+    ro.innerHTML=`U = <b>${U.toFixed(0)} J</b> · K = <b>${K.toFixed(0)} J</b> · E = <b>${E.toFixed(0)} J</b> (ثابتة بدون احتكاك)`;
+  }
+  reset();
+}
+
+/* collision */
+function simCollision(host){
+  host.innerHTML='<h4>تصادم: الزخم قبل = الزخم بعد</h4>';
+  const ctx=mkCanvas(host,600,300);
+  const ctrls=el('<div class="ctrls"></div>'); host.appendChild(ctrls);
+  const ro=el('<div class="readout"></div>'); host.appendChild(ro);
+  const sM1=slider(ctrls,'كتلة 1',1,20,1,4,'kg');
+  const sV1=slider(ctrls,'سرعة 1',-6,8,0.5,5,'m/s');
+  const sM2=slider(ctrls,'كتلة 2',1,20,1,6,'kg');
+  const sV2=slider(ctrls,'سرعة 2',-6,8,0.5,0,'m/s');
+  const typ=el(`<div class="ctrl"><label>نوع التصادم</label>
+    <select id="ctyp" style="width:100%;padding:6px;border-radius:8px;border:1px solid #dbe4ec;font-family:inherit">
+      <option value="inel">غير مرن تمامًا (يلتصقان)</option>
+      <option value="el">مرن (يرتدّان)</option></select></div>`);
+  ctrls.appendChild(typ);
+  const btn=el('<button class="btn">شغّل التصادم</button>'); host.appendChild(btn);
+  let x1=80, x2=420, running=false, last=0, v1=0, v2=0, hit=false;
+  function reset(){ x1=80; x2=420; hit=false; running=false; v1=sV1.get(); v2=sV2.get(); draw(); }
+  [sM1,sV1,sM2,sV2].forEach(s=>s.input.addEventListener('input',reset));
+  typ.querySelector('select').addEventListener('change',reset);
+  btn.onclick=()=>{ if(!running){ reset(); running=true; last=0; requestAnimationFrame(loop);} };
+  function after(){
+    const m1=sM1.get(), m2=sM2.get(), u1=sV1.get(), u2=sV2.get(), elastic=typ.querySelector('select').value==='el';
+    if(!elastic){ const v=(m1*u1+m2*u2)/(m1+m2); return [v,v]; }
+    const v1f=((m1-m2)*u1+2*m2*u2)/(m1+m2), v2f=((m2-m1)*u2+2*m1*u1)/(m1+m2);
+    return [v1f,v2f];
+  }
+  function loop(ts){
+    if(!running) return;
+    const dt=Math.min(0.04,(ts-last)/1000||0); last=ts;
+    x1+=v1*40*dt; x2+=v2*40*dt;
+    const r1=10+sM1.get()*1.2, r2=10+sM2.get()*1.2;
+    if(!hit && x2-x1 <= r1+r2){
+      hit=true; const [a,b]=after();
+      if(typ.querySelector('select').value==='inel'){ const v=(a+b)/2; v1=v; v2=v; x2=x1+r1+r2; }
+      else { v1=a; v2=b; }
+    }
+    if(x1<40||x1>560||x2<40||x2>560){ running=false; }
+    draw(); if(running) requestAnimationFrame(loop);
+  }
+  function draw(){
+    ctx.clearRect(0,0,600,300);
+    const m1=sM1.get(), m2=sM2.get();
+    ctx.strokeStyle='#c8d4de'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(20,220); ctx.lineTo(580,220); ctx.stroke();
+    const r1=10+m1*1.2, r2=10+m2*1.2;
+    ctx.beginPath(); ctx.arc(x1,220-r1,r1,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.strokeStyle=NAVY; ctx.lineWidth=2.4; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x2,220-r2,r2,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.stroke(); 
+    label(ctx,m1+' kg',x1,220+18,NAVY,12);
+    label(ctx,m2+' kg',x2,220+18,NAVY,12);
+    label(ctx,v1.toFixed(1)+' m/s',x1,220-r1*2-8,TEAL,11.5);
+    label(ctx,v2.toFixed(1)+' m/s',x2,220-r2*2-8,RED,11.5);
+    const [a,b]=after();
+    const pBefore=m1*sV1.get()+m2*sV2.get();
+    ro.innerHTML=`بعد التصادم: v₁ = <b>${a.toFixed(2)}</b> · v₂ = <b>${b.toFixed(2)}</b> m/s · الزخم الكلي = <b>${pBefore.toFixed(1)}</b> kg·m/s`;
+  }
+  reset();
+}
+
+/* ---------- render ---------- */
+/* ---------- render ---------- */
+const tabs = document.getElementById('tabs');
+const views = document.getElementById('views');
+
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
+
+LESSONS.forEach((L,i)=>{
+  const b=document.createElement('button');
+  b.textContent = L.n+'. '+L.ar;
+  b.onclick=()=>show(i);
+  tabs.appendChild(b);
+});
+
+LESSONS.forEach((L,i)=>{
+  const sec=document.createElement('section');
+  sec.className='lesson'; sec.id=L.id;
+  sec.innerHTML = `
+   <div class="lhead">
+     <div class="lnum">${L.n}</div>
+     <div><div class="crumb">${L.unit}</div><h2>${L.title}</h2><div class="ar">${L.ar}</div></div>
+   </div>
+   <div class="arbox">${L.intro}</div>
+   <h4 class="sec">القوانين</h4>
+   <div class="fgrid">${L.formulas.map(f=>`<div class="f">${f[0]}<small>${f[1]}</small></div>`).join('')}</div>
+   <h4 class="sec">مثال محلول</h4>
+   <div class="ex">
+     <div class="top">${L.example.title}<span>${L.example.given}</span></div>
+     <ol>${L.example.steps.map((s,k)=>`<li class="${k===L.example.steps.length-1?'ans':''}">${s}</li>`).join('')}</ol>
+     <div class="why"><b>ليه بالترتيب ده؟</b> ${L.example.why}</div>
+   </div>
+   ${L.sim?`<h4 class="sec">محاكاة تفاعلية</h4><div class="sim" id="sim-${L.id}"></div>`:''}
+   <h4 class="sec">تدريبات بتصحيح فوري</h4>
+   <div id="q-${L.id}"></div>`;
+  views.appendChild(sec);
+
+  // questions
+  const box = sec.querySelector('#q-'+L.id);
+  L.qs.forEach((q,qi)=>{
+    const card = el(`<div class="q">
+      <div class="qt"><span class="qn">${qi+1}</span>${q.q}</div>
+      <div class="opts">${q.o.map((o,oi)=>`<button class="opt" data-i="${oi}">${o}</button>`).join('')}</div>
+      <div class="fb"></div>
+    </div>`);
+    const fb = card.querySelector('.fb');
+    card.querySelectorAll('.opt').forEach(btn=>{
+      btn.onclick=()=>{
+        const pick=+btn.dataset.i, ok = pick===q.a;
+        card.querySelectorAll('.opt').forEach((b,bi)=>{
+          b.disabled=true;
+          if(bi===q.a) b.classList.add('ok');
+          else if(bi===pick) b.classList.add('no');
+        });
+        fb.className='fb show '+(ok?'ok':'no');
+        const iso=s=>'<span dir="ltr" style="unicode-bidi:isolate">'+s+'</span>';
+        fb.innerHTML = `<b>${ok?'✓ صح':'✗ مش صح — الإجابة الصحيحة: '+iso(q.o[q.a])}</b>${q.e}`;
+      };
+    });
+    box.appendChild(card);
+  });
+
+  if(L.sim) initSim(L.sim, sec.querySelector('#sim-'+L.id));
+});
+
+function show(i){
+  document.querySelectorAll('.lesson').forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...tabs.children].forEach((b,k)=>{
+    b.classList.toggle('on',k===i);
+    if(k===i && b.scrollIntoView) b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+show(0);
+
+
+</script>
+</body>
+</html>
